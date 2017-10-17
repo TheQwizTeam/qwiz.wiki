@@ -3,3 +3,13 @@ When creating a new task, it should have the appropriate label added (please ref
 
 # Sprints
 Typical sprints should last 1 month and end on the last day of the month. All tasks in progress should be added to the current sprint.
+
+# Task Types
+Labels are used to describe task types, using this format: `type:<type>`.
+- chore
+- bug
+- feature
+- test
+
+# Task Estimates
+Estimates are handled using labels with the following format: `time:<days>`
