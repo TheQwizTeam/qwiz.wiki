@@ -12,4 +12,4 @@ Labels are used to describe task types, using this format: `type:<type>`.
 - test
 
 # Task Estimates
-Estimates are handled using labels with the following format: `time:<days>`
+Estimates are handled using labels with the following format: `size:<small | med | large>`. Due to the nature of this project, accurate time estimates are not possible.
