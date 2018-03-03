@@ -33,7 +33,7 @@ Sent from client to server with a clients answer to the last question.
 }
 ```
 
-## Client to Server
+## Server to Client
 
 ### Contestant List
 
