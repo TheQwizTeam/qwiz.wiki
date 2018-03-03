@@ -1,0 +1,108 @@
+## Client to Server
+
+### New Contestant
+
+Creates a contestant, with the specified name, and adds them to the quiz room specified by its room code.
+
+```
+{
+  "command": "new_contestant",
+  "room_code": "1234f",
+  "contestant_name": "Joe Bloggs"
+}
+```
+
+### Start Quiz
+
+Indicates all players are ready, and questions will start being pushed.
+
+```
+{
+  "command": "start_quiz",
+}
+```
+
+### Submit Answer
+
+Sent from client to server with a clients answer to the last question.
+
+```
+{
+  "command": "submit_answer",
+  "answer": "Chosen Answer"
+}
+```
+
+## Client to Server
+
+### Contestant List
+
+Sent from server to client with the list of contestants. This message will be propagated to all members of the room when a 'New Contestant' message has been received, and actioned successfully.
+
+```
+{
+  "command": "contestant_list",
+  "contestants": [
+    "Joe Bloggs"
+  ]
+}
+```
+
+### Quiz Starting
+
+Broadcasts indication that the quiz has been triggered, and is beginning. The client will then use this message as a prompt to being a countdown timer to the start of the quiz.
+
+```
+{
+  "command": "quiz_starting",
+}
+```
+
+### Question
+
+Broadcasts a new question to all members of the Room. Once received the client will display the 
+
+```
+{
+  "command": "question",
+  "question": "Sample question test",
+  "answers": [
+    "Sample answer #1",
+    "Sample answer #2",
+    "Sample answer #3",
+    "Sample answer #4"
+  ]
+}
+```
+
+### Result
+
+Broadcasts the result of the previous question to all members of the Room.
+
+```
+{
+  "command": "result",
+  "results": [
+    {
+      "contestant": "Joe Bloggs"
+      "result": "correct"
+    }
+  ]
+}
+```
+
+### Summary
+
+Broadcasts the quiz summary to to all members of the Room.
+
+```
+{
+  "command": "quiz_summary",
+  "results": [
+    {
+      "contestant": "Joe Bloggs"
+      "score": 123
+    }
+  ]
+}
+```
