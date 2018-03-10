@@ -106,3 +106,14 @@ Broadcasts the quiz summary to to all members of the Room.
   ]
 }
 ```
+
+## Message Order
+```
+Client              |               Server
+~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~
+REST.CreateRoom    -->
+WS.new_contestant  -->
+                   <--  WS.contestant_list
+WS.start_quiz      -->
+                   <--    WS.quiz_starting
+```
