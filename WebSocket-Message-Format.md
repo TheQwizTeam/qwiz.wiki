@@ -109,11 +109,18 @@ Broadcasts the quiz summary to to all members of the Room.
 
 ## Message Order
 ```
-Client              |               Server
-~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~
-REST.CreateRoom    -->
-WS.new_contestant  -->
-                   <--  WS.contestant_list
-WS.start_quiz      -->
-                   <--    WS.quiz_starting
+Client                |                Server
+~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~
+REST.CreateRoom      -->
+WS.new_contestant    -->
+                     <--   WS.contestant_list
+WS.start_quiz        -->
+                     <--     WS.quiz_starting
+                     <--          WS.question
+WS.submit_answer     -->
+                     <--            WS.result
+                     <--           WS.summary
 ```
+
+# TODO
+* How will each client know if they are right or wrong? Through the result and then client / server will each keep their own copies of the contestant's score?
