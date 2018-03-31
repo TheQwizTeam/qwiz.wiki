@@ -108,18 +108,18 @@ Broadcasts the quiz summary to to all members of the Room.
 ```
 
 ## Message Order
-|# | Client            |     |             Server |
-|--| ----------------- |:---:| ------------------ |
-|1 | REST.CreateRoom   | --> |                    |
-|2 | WS.connect        | --> |                    |
-|3 | WS.new_contestant | --> |                    |
-|4 |                   | <-- | WS.contestant_list |
-|5 | WS.start_quiz     | --> |                    |
-|6 |                   | <-- | WS.quiz_starting   |
-|7 |                   | <-- | WS.question        |
-|8 | WS.submit_answer  | --> |                    |
-|9 |                   | <-- | WS.result          |
-|10|                   | <-- | WS.summary         |
+|# | Client            |    |             Server | Conditional |
+|--| ----------------- |:--:| ------------------ | ----------- |
+|1 | REST.CreateRoom   | -> |                    |
+|2 | WS.connect        | -> |                    |
+|3 | WS.new_contestant | -> |                    |
+|4 |                   | <- | WS.contestant_list |
+|5 | WS.start_quiz     | -> |                    |
+|6 |                   | <- | WS.quiz_starting   |
+|7 |                   | <- | WS.question        |
+|8 | WS.submit_answer  | -> |                    |
+|9 |                   | <- | WS.result          | Go to 7 if question remains |
+|10|                   | <- | WS.summary         |
 
 # TODO
 * How will each client know if they are right or wrong? Through the result and then client / server will each keep their own copies of the contestant's score?
