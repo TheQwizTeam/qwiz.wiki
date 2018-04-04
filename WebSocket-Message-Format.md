@@ -121,5 +121,10 @@ Broadcasts the quiz summary to to all members of the Room.
 |9 |                   | <- | WS.result          | Go to 7 if question remains |
 |10|                   | <- | WS.summary         |
 
+## Notes
+* Server will assume that all clients receive `question`.
+* If a client disconnects or misses a question, it can send a `resend_question` message to server, and the server will send a unicast response.
+* If the client sends `resend_question` after the answer timeout (as known by the server), that question will be missed. The server will reply with a `question_expired` message.
+
 # TODO
 * How will each client know if they are right or wrong? Through the result and then client / server will each keep their own copies of the contestant's score?
