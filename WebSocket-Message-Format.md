@@ -100,10 +100,12 @@ Broadcasts the quiz summary to to all members of the Room.
   "command": "quiz_summary",
   "results": [
     {
-      "contestant": "Joe Bloggs"
-      "score": 123
+      "contestant": "Joe Bloggs",
+      "prev_score": 123,
+      "new_score": 124
     }
-  ]
+  ],
+  "complete": True
 }
 ```
 
@@ -118,8 +120,7 @@ Broadcasts the quiz summary to to all members of the Room.
 |6 |                   | <- | WS.quiz_starting   |
 |7 |                   | <- | WS.question        |
 |8 | WS.submit_answer  | -> |                    |
-|9 |                   | <- | WS.result          | Go to 7 if question remains |
-|10|                   | <- | WS.summary         |
+|9 |                   | <- | WS.summary         | Go to 7 if question remains |
 
 ## Notes
 * Server will assume that all clients receive `question`.
