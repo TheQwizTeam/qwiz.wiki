@@ -110,12 +110,13 @@ Broadcasts the quiz summary to to all members of the Room.
 ```
 
 ## Message Order
-|# | Client            |    |             Server | Conditional |
+|# | Client            |    |             Server | Notes       |
 |--| ----------------- |:--:| ------------------ | ----------- |
+|0 | REST.GetTags      | -> |                    |
 |1 | REST.CreateRoom   | -> |                    |
 |2 | WS.connect        | -> |                    |
 |3 | WS.new_contestant | -> |                    |
-|4 |                   | <- | WS.contestant_list |
+|4 |                   | <- | WS.contestant_list | This message will be received for every contestant that connects to same room |
 |5 | WS.start_quiz     | -> |                    |
 |6 |                   | <- | WS.quiz_starting   |
 |7 |                   | <- | WS.question        |
