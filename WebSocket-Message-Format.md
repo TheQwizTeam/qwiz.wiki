@@ -4,7 +4,7 @@
 
 Creates a contestant, with the specified name, and adds them to the quiz room specified by its room code.
 
-```
+```json
 {
   "command": "new_contestant",
   "room_code": "1234f",
@@ -16,7 +16,7 @@ Creates a contestant, with the specified name, and adds them to the quiz room sp
 
 Indicates all players are ready, and questions will start being pushed.
 
-```
+```json
 {
   "command": "start_quiz",
 }
@@ -26,7 +26,7 @@ Indicates all players are ready, and questions will start being pushed.
 
 Sent from client to server with a clients answer to the last question.
 
-```
+```json
 {
   "command": "submit_answer",
   "answer": "Chosen Answer"
@@ -39,7 +39,7 @@ Sent from client to server with a clients answer to the last question.
 
 Sent from server to client with the list of contestants. This message will be propagated to all members of the room when a 'New Contestant' message has been received, and actioned successfully.
 
-```
+```json
 {
   "command": "contestant_list",
   "contestants": [
@@ -52,7 +52,7 @@ Sent from server to client with the list of contestants. This message will be pr
 
 Broadcasts indication that the quiz has been triggered, and is beginning. The client will then use this message as a prompt to being a countdown timer to the start of the quiz.
 
-```
+```json
 {
   "command": "quiz_starting",
 }
@@ -62,7 +62,7 @@ Broadcasts indication that the quiz has been triggered, and is beginning. The cl
 
 Broadcasts a new question to all members of the Room. Once received the client will display the 
 
-```
+```json
 {
   "command": "question",
   "question": "Sample question test",
@@ -79,12 +79,12 @@ Broadcasts a new question to all members of the Room. Once received the client w
 
 Broadcasts the result of the previous question to all members of the Room.
 
-```
+```json
 {
   "command": "result",
   "results": [
     {
-      "contestant": "Joe Bloggs"
+      "contestant": "Joe Bloggs",
       "result": "correct"
     }
   ]
@@ -95,7 +95,7 @@ Broadcasts the result of the previous question to all members of the Room.
 
 Broadcasts the quiz summary to to all members of the Room.
 
-```
+```json
 {
   "command": "quiz_summary",
   "results": [
@@ -105,9 +105,10 @@ Broadcasts the quiz summary to to all members of the Room.
       "new_score": 124
     }
   ],
-  "complete": True
+  "complete": "True"
 }
 ```
+When `new_score` is `null` the contestant has yet to submit answer for the current question. When `complete` is `False` the round has yet to complete, and when it is `True` this signals the end of the round/game.
 
 ## Message Order
 |# | Client            |    |             Server | Notes       |
