@@ -85,13 +85,12 @@ Broadcasts the status of the current question (i.e. for each contestant in the r
 ```json
 {
   "command": "status",
+  "question_num": "<qu_num>",
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "status": "Answered|Waiting",
-      "question_num": "<qu_num>"
-    },
-    ...
+      "status": "Answered|Waiting"
+    }
   ]
 }
 ```
@@ -103,11 +102,11 @@ Broadcasts the result of a question once all contestants have answered the quest
 ```json
 {
   "command": "result",
+  "question_num": "<qu_num>",
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "result": "correct|incorrect",
-      "question_num": "<qu_num>"
+      "result": "correct|incorrect"
     },
     ...
   ]
