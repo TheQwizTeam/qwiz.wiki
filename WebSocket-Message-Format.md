@@ -89,7 +89,7 @@ Broadcasts the status of the current question (i.e. for each contestant in the r
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "status": "Answered|Waiting"
+      "answered": true
     }
   ]
 }
@@ -106,7 +106,7 @@ Broadcasts the result of a question once all contestants have answered the quest
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "result": "pending|correct|incorrect"
+      "result": "Correct|Incorrect"
     }
   ]
 }
