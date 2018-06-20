@@ -78,9 +78,26 @@ Broadcasts a new question to all members of the Room. Once received the client w
 }
 ```
 
+### Status
+
+Broadcasts the status of the current question (i.e. for each contestant in the room).
+
+```json
+{
+  "command": "status",
+  "results": [
+    {
+      "contestant": "Joe Bloggs",
+      "status": "Answered|Waiting"
+    },
+    ...
+  ]
+}
+```
+
 ### Result
 
-Broadcasts the result of the previous question to all members of the Room.
+Broadcasts the result of a question once all contestants have answered the question.
 
 ```json
 {
@@ -88,11 +105,13 @@ Broadcasts the result of the previous question to all members of the Room.
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "result": "correct"
-    }
+      "result": "correct|incorrect"
+    },
+    ...
   ]
 }
 ```
+
 
 ### Summary
 
@@ -125,7 +144,9 @@ When `new_score` is `null` the contestant has yet to submit answer for the curre
 |6 |                   | <- | WS.quiz_starting   |
 |7 |                   | <- | WS.question        |
 |8 | WS.submit_answer  | -> |                    |
-|9 |                   | <- | WS.summary         | Go to 7 if question remains |
+|9 |                   | <- | WS.status          | Broadcast to all. Repeat through 7 |
+|10 |                   | <- | WS.result          | Once all answers have been submitted |
+|11 |                   | <- | WS.summary         | Go to 7 if question remains |
 
 ## Notes
 * Server will assume that all clients receive `question`.
