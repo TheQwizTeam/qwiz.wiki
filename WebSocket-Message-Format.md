@@ -106,7 +106,7 @@ Broadcasts the result of a question once all contestants have answered the quest
   "results": [
     {
       "contestant": "Joe Bloggs",
-      "result": "correct|incorrect"
+      "result": "pending|correct|incorrect"
     },
     ...
   ]
