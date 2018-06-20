@@ -66,6 +66,7 @@ Broadcasts a new question to all members of the Room. Once received the client w
 {
   "command": "question",
   "question": "Sample question test",
+  "timeout": "<secs_remaining>",
   "answers": [
     "Sample answer #1",
     "Sample answer #2",
