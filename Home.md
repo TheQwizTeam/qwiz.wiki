@@ -2,6 +2,7 @@
 
 ## Branch Guidelines
 Branches should follow this naming convention:
+
 `<server|client>_<feature>`
 
 ALL HAIL HYNOTOAD
