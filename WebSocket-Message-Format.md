@@ -18,7 +18,7 @@ Indicates all players are ready, and questions will start being pushed.
 
 ```json
 {
-  "command": "start_quiz",
+  "command": "start_quiz"
 }
 ```
 
