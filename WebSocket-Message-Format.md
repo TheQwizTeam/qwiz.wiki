@@ -29,7 +29,7 @@ Sent from client to server with a clients answer to the last question.
 ```json
 {
   "command": "submit_answer",
-  "question_num": "<qu_num>",
+  "question_number": "<qu_num>",
   "answer": "Chosen Answer"
 }
 ```
@@ -66,7 +66,7 @@ Broadcasts a new question to all members of the Room. Once received the client w
 ```json
 {
   "command": "question",
-  "question_num": "<qu_num>",
+  "question_number": "<qu_num>",
   "question": "Sample question test",
   "timeout": "<secs_remaining>",
   "answers": [
@@ -85,7 +85,7 @@ Broadcasts the status of the current question (i.e. for each contestant in the r
 ```json
 {
   "command": "status",
-  "question_num": "<qu_num>",
+  "question_number": "<qu_num>",
   "results": [
     {
       "contestant": "Joe Bloggs",
@@ -102,7 +102,7 @@ Broadcasts the result of a question once all contestants have answered the quest
 ```json
 {
   "command": "result",
-  "question_num": "<qu_num>",
+  "question_number": "<qu_num>",
   "results": [
     {
       "contestant": "Joe Bloggs",
